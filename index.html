@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101126">
+  <title>شات المجانين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="authView" class="auth-shell">
+    <section class="brand-panel glass">
+      <div class="brand-mark">م<span>!</span></div>
+      <p class="eyebrow">مكانك • ناسك • كلامك</p>
+      <h1>شات <span>المجانين</span></h1>
+      <p class="brand-copy">لمّ أصحابك، افتح موضوع، وخلي الكلام ما يخلصش.</p>
+      <div class="floating-bubbles"><i>✦</i><i>☺</i><i>✧</i><i>♡</i></div>
+      <div class="brand-foot">مساحة دردشة تجمع الناس باحترام ✨</div>
+    </section>
+    <section class="auth-card glass">
+      <div class="mobile-logo">م!</div>
+      <div class="auth-heading"><span class="eyebrow">أهلاً بيك في القعدة</span><h2 id="authTitle">اعمل حساب جديد</h2><p id="authSubtitle">ابدأ باسم مستخدم وكلمة مرور.</p></div>
+      <form id="authForm">
+        <label for="username">اسم المستخدم</label>
+        <div class="field"><span>＠</span><input id="username" name="username" autocomplete="username" minlength="3" maxlength="18" placeholder="مثلاً: crazy_user" required></div>
+        <label for="password">كلمة المرور</label>
+        <div class="field"><span>⌑</span><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل" required></div>
+        <button class="primary-btn" id="authSubmit">إنشاء الحساب <span>←</span></button>
+      </form>
+      <p class="switch-auth"><span id="switchText">عندك حساب بالفعل؟</span> <button id="switchMode" type="button">سجّل دخول</button></p>
+      <p class="notice" id="authNotice" role="status"></p>
+      <p class="tiny-note">باستخدامك للموقع، وافق على التعامل باحترام وعدم مشاركة بياناتك الخاصة.</p>
+    </section>
+  </main>
+
+  <main id="chatView" class="app-shell hidden">
+    <aside class="sidebar glass">
+      <div class="side-brand"><div class="mini-mark">م!</div><div><strong>شات المجانين</strong><small>الدنيا دردشة 💜</small></div><button id="logoutBtn" class="icon-btn logout" title="تسجيل الخروج">↪</button></div>
+      <div class="profile-card"><div class="avatar self-avatar" id="myAvatar">م</div><div class="profile-info"><strong id="myName">مستخدم</strong><small><i class="online-dot"></i> متصل الآن</small></div><span class="profile-menu">•••</span></div>
+      <div class="side-section-title"><span>المساحة العامة</span><span class="live-tag">LIVE</span></div>
+      <button class="room active-room"><span class="room-icon">#</span><span><b>الدردشة العامة</b><small>كل الناس هنا</small></span><span class="room-arrow">‹</span></button>
+      <div class="side-section-title members-title"><span>أعضاء الشات</span><span id="memberCount">0</span></div>
+      <div id="userList" class="user-list"><div class="empty-users">لسه مفيش أعضاء ظاهرين</div></div>
+      <div class="sidebar-bottom"><span class="pulse"></span> السيرفر شغال <span class="version">v1.0</span></div>
+    </aside>
+    <section class="chat-panel glass">
+      <header class="chat-header">
+        <div class="room-heading"><div class="hash-icon">#</div><div><h2>الدردشة العامة</h2><p><span class="online-dot"></span> مساحة مفتوحة لكل الأعضاء</p></div></div>
+        <div class="header-actions"><span class="secure-label">✧ دردشة مباشرة</span><button class="icon-btn" id="refreshBtn" title="تحديث الأعضاء">⟳</button></div>
+      </header>
+      <div class="welcome-banner"><div class="welcome-spark">✦</div><div><strong>أهلاً بيكم في شات المجانين!</strong><p>ابدأوا الكلام، واتعرفوا على بعض، وخلي الجو لطيف 💜</p></div></div>
+      <div id="messages" class="messages" aria-live="polite"><div class="loading">بنجهز القعدة...</div></div>
+      <form id="messageForm" class="composer">
+        <button type="button" class="attach-btn" title="المرفقات غير مفعلة في هذه النسخة" aria-label="مرفقات">＋</button>
+        <input id="messageInput" maxlength="1000" autocomplete="off" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك">
+        <span class="composer-hint">Enter ↵</span>
+        <button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+      </form>
+      <div class="chat-foot"><span>خليك لطيف، وخلي الكلام حلو ✨</span><span id="connectionState"><i class="online-dot"></i> متصل</span></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
